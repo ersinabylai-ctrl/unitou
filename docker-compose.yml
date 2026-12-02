@@ -1,0 +1,12 @@
+services:
+  unitou:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - unitou-data:/data
+    restart: unless-stopped
+
+volumes:
+  unitou-data:
