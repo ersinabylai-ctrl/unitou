@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import os
-
 import json
+import os
 import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -650,7 +649,6 @@ async def whatsapp_webhook(request: Request) -> Response:
 
 
 async def instagram_webhook(request: Request) -> Response:
-    import os
     verify = (os.environ.get("INSTAGRAM_VERIFY_TOKEN") or settings.whatsapp_verify_token or "").strip()
     if request.method == "GET":
         q = request.query_params
@@ -902,8 +900,16 @@ def create_app(start_background: bool = True) -> Starlette:
     static = Path(settings.static_dir)
     if static.exists():
         index = static / "index.html"
+        root = static.resolve()
 
         async def spa(request: Request) -> Response:
+            # Файлы сборки вне assets (планы этажей floors/*.svg, favicon.svg) отдаём как есть,
+            # остальные адреса — страница приложения. Выйти за пределы папки сборки нельзя.
+            rel = request.path_params.get("path") or ""
+            if rel:
+                target = (root / rel).resolve()
+                if target.is_file() and target.is_relative_to(root):
+                    return FileResponse(target)
             return FileResponse(index)
 
         app_routes += [

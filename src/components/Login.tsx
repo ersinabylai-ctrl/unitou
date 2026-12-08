@@ -146,7 +146,7 @@ export default function Login({
             {health && who === "admin" && (
               <div className={`login-ai ${health.llm ? "on" : "off"}`}>
                 <span className="dot" aria-hidden="true" />
-                {health.llm ? t("ИИ (Gemini) подключён") : t("ИИ не подключён — администратор может вставить ключ на странице «Источники данных»")}
+                {health.llm ? t("ИИ (Gemini) подключён") : t("ИИ не подключён — администратор может подключить ключ кнопкой «Подключить ИИ» в боковой панели")}
               </div>
             )}
             {demoLogins.length > 0 && (

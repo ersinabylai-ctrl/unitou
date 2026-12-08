@@ -7,7 +7,7 @@ from typing import Any
 from .base import Connector
 from .html_news import HtmlNewsConnector
 from .rss import RssConnector
-from .social import InstagramConnector, SourceNotConfigured, VkWallConnector, XSearchConnector
+from .social import InstagramConnector, SourceNotConfigured, VkWallConnector, XSearchConnector  # noqa: F401 — SourceNotConfigured: для collector
 from .telegram import TelegramChannelConnector
 
 REGISTRY: dict[str, type[Connector]] = {

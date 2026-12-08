@@ -167,3 +167,24 @@ def test_login_screen_hints_only_default_passwords(client, monkeypatch):
     monkeypatch.setattr(settings, "bootstrap_users", "admin:admin:admin;boss:Secret-42:analyst")
     data = client.get("/api/health").json()
     assert data["demo_logins"] == [{"login": "admin", "password": "admin", "role": "admin"}]
+
+
+def test_build_files_served_and_spa_fallback(tmp_path, monkeypatch):
+    """Планы этажей (floors/*.svg) и favicon отдаются файлами; прочие адреса — страница приложения."""
+    from starlette.testclient import TestClient
+    from app.api import create_app
+    from app.config import settings
+
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "floors").mkdir()
+    (dist / "index.html").write_text("<!doctype html><title>app</title>", encoding="utf-8")
+    (dist / "floors" / "floor1.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'/>", encoding="utf-8")
+    (tmp_path / "secret.txt").write_text("nope", encoding="utf-8")
+    monkeypatch.setattr(settings, "static_dir", str(dist))
+    c = TestClient(create_app(start_background=False))
+    r = c.get("/floors/floor1.svg")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("image/svg") and "<svg" in r.text
+    assert "<title>app</title>" in c.get("/student").text
+    assert "<title>app</title>" in c.get("/floors/nope.svg").text
+    assert "nope" not in c.get("/..%2Fsecret.txt").text
