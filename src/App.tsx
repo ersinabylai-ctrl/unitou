@@ -53,6 +53,7 @@ import "./extra.css";
 import "./tou.css";
 import StudentPortal from "./components/StudentPortal";
 import TeacherPortal from "./components/TeacherPortal";
+import AccountMenu from "./components/AccountMenu";
 import { LocalPortal, ServerPortal, type PortalApi } from "./lib/portal";
 
 const ProblemsPage = lazy(() => import("./pages/ProblemsPage"));
@@ -332,6 +333,29 @@ export default function App() {
   if (user.role === "teacher")
     return <TeacherPortal api={portalApi} user={user} onLogout={logout} lang={lang} switchLang={switchLang} theme={theme} setTheme={setTheme} />;
 
+  const accountMenu = {
+    name: user.full_name || user.username,
+    role: user.role_label,
+    info: {
+      rows: [
+        ["Логин", user.username],
+        ["Роль", user.role_label],
+        ["Служба", user.department || "Все службы"],
+      ] as [string, string][],
+      notes: [
+        user.can_edit ? "Может менять статус и отвечать на обращения" : "Только просмотр, без изменений",
+        user.can_read_direct ? "Видит личные обращения из Telegram" : "Личные обращения скрыты",
+        user.department ? "Видит обращения только своей службы" : "Видит обращения всех служб",
+      ],
+    },
+    exitLabel: "Выйти",
+    onExit: logout,
+    lang,
+    switchLang,
+    theme,
+    setTheme,
+  };
+
   return (
     <div className="app-shell" key={lang}>
       {mobile && <button className="sidebar-scrim" aria-label={t("Закрыть меню")} onClick={() => setMobile(false)} />}
@@ -387,14 +411,7 @@ export default function App() {
             <span className="demo-tag">{backend.mode === "server" ? t("Работает онлайн") : t("Без сервера")}</span>
           </div>
           <div className="profile">
-            <span className="avatar">{(user.full_name || user.username).slice(0, 2).toUpperCase()}</span>
-            <span>
-              <strong>{user.username}</strong>
-              <small>
-                {user.role_label}
-                {user.department ? `, ${user.department}` : ""}
-              </small>
-            </span>
+            <AccountMenu variant="sidebar" {...accountMenu} />
             <button className="icon-button" aria-label={t("Выйти")} title={t("Выйти")} onClick={logout}>
               <LogOut size={16} />
             </button>
@@ -443,7 +460,7 @@ export default function App() {
             >
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <span className="avatar small">{user.username.slice(0, 2).toUpperCase()}</span>
+            <AccountMenu variant="topbar" {...accountMenu} />
           </div>
         </header>
         <main data-page={page}>

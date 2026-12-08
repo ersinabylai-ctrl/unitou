@@ -93,6 +93,14 @@ export default function StudentPortal({ api, onStaff, ...shell }: { api: PortalA
       tagline="Голос студентов"
       exitLabel="Сменить вход"
       onExit={onStaff}
+      account={{
+        rows: [
+          ["Вход", "Анонимный, без пароля"],
+          ["Роль", "Студент"],
+          ["Идентификатор", "Хранится только в этом браузере"],
+        ],
+        notes: ["Посты без имени", "Телефоны, ИИН и e-mail скрываются автоматически", "Не больше 5 постов в час"],
+      }}
     >
       {tab === "feed" && stats && (
         <div className="sp-stats light">

@@ -48,6 +48,14 @@ export default function TeacherPortal({ api, user, onLogout, ...shell }: { api: 
       tagline="Кабинет преподавателя"
       exitLabel="Выйти"
       onExit={onLogout}
+      account={{
+        rows: [
+          ["Логин", user.username],
+          ["Роль", "Преподаватель"],
+          ["Раздел", dept],
+        ],
+        notes: ["Отвечает на вопросы студентов об учёбе", "Сообщает о проблемах в аудиториях", "Личные обращения и аналитика университета скрыты"],
+      }}
       sideNote={
         <>
           <span className="demo-card-icon"><BookOpen size={19} /></span>

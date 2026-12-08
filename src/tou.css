@@ -719,3 +719,73 @@ p.fp-legend { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; fon
 :root[data-theme="dark"] .fp-tab, :root[data-theme="dark"] .fp-card { background: #111d33; border-color: #1f2f4c; color: #e2e9f4; }
 :root[data-theme="dark"] .fp-tab.on { background: #3aa0e6; border-color: #3aa0e6; color: #071e40; }
 :root[data-theme="dark"] .fp-plan-box { background: #f5f7fa; }
+
+/* ---------- Меню аккаунта (клик по аватару) ---------- */
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 6px;
+  margin: -6px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.account-trigger.in-topbar { flex: none; margin: 0; padding: 2px; border-radius: 50%; }
+.account-trigger:hover { background: rgba(255, 255, 255, 0.08); }
+.account-trigger.in-topbar:hover { background: var(--tou-page, #eef3f9); }
+.account-trigger:focus-visible { outline: 2px solid var(--tou-sky); outline-offset: 2px; }
+.account-trigger-text { flex: 1; min-width: 0; }
+.account-trigger-text strong, .account-trigger-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-chevron { flex-shrink: 0; transition: transform 0.15s; }
+.account-chevron.closed { transform: rotate(180deg); }
+.sidebar .account-trigger .avatar { color: #fff; flex-shrink: 0; }
+.sidebar .account-chevron { color: #b5cbe7; }
+
+.account-menu {
+  position: fixed;
+  z-index: 1000;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid #dbe3ee;
+  border-radius: 14px;
+  background: #fff;
+  color: #1c2939;
+  box-shadow: 0 18px 48px rgba(11, 45, 92, 0.22);
+  font-family: Montserrat, "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  animation: account-in 0.12s ease-out;
+}
+@keyframes account-in { from { opacity: 0; transform: translateY(4px); } }
+.account-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e6ecf3; }
+.account-head > span:nth-child(2) { flex: 1; min-width: 0; }
+.account-head strong { display: block; font-size: 15px; color: #0b2d5c; overflow-wrap: anywhere; }
+.account-head small { display: block; margin-top: 3px; color: #5a6b80; }
+.account-avatar { width: 44px; height: 44px; font-size: 15px; background: var(--tou-sky); color: #fff; border: 0; outline: 0; flex-shrink: 0; }
+.account-rows { margin: 12px 0 0; display: grid; gap: 8px; }
+.account-rows > div { display: flex; justify-content: space-between; gap: 12px; }
+.account-rows dt { color: #5a6b80; }
+.account-rows dd { margin: 0; font-weight: 600; color: #1c2939; text-align: right; overflow-wrap: anywhere; }
+.account-notes { list-style: none; margin: 14px 0 0; padding: 12px; display: grid; gap: 8px; border-radius: 10px; background: #f2f6fb; }
+.account-notes li { display: flex; gap: 8px; align-items: flex-start; color: #33445a; line-height: 1.45; }
+.account-notes svg { flex-shrink: 0; margin-top: 2px; color: var(--tou-sky); }
+.account-settings { margin-top: 14px; display: grid; gap: 10px; }
+.account-setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #5a6b80; }
+.account-theme { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 12.5px; }
+.account-exit { margin-top: 16px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; color: #b42318; }
+
+:root[data-theme="dark"] .account-menu { background: #121a26; border-color: #2a3442; color: #e7ebf1; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5); }
+:root[data-theme="dark"] .account-head { border-color: #2a3442; }
+:root[data-theme="dark"] .account-head strong, :root[data-theme="dark"] .account-rows dd { color: #e7ebf1; }
+:root[data-theme="dark"] .account-head small, :root[data-theme="dark"] .account-rows dt, :root[data-theme="dark"] .account-setting { color: #9aa8ba; }
+:root[data-theme="dark"] .account-notes { background: #1a2433; }
+:root[data-theme="dark"] .account-notes li { color: #c9d3e0; }
+:root[data-theme="dark"] .account-exit { color: #ff8a80; }
+:root[data-theme="dark"] .account-trigger.in-topbar:hover { background: #232931; }

@@ -1,5 +1,6 @@
 import { t, type Lang } from "../lib/i18n";
 import { useState, type ReactNode } from "react";
+import AccountMenu, { type AccountInfo } from "./AccountMenu";
 import { Building2, ChevronRight, GraduationCap, LogOut, MapPin, Menu, Moon, Sun } from "lucide-react";
 
 export interface ShellNavItem<P extends string> {
@@ -20,6 +21,7 @@ export default function RoleShell<P extends string>({
   userName,
   tagline,
   sideNote,
+  account,
   onExit,
   exitLabel,
   lang,
@@ -37,6 +39,7 @@ export default function RoleShell<P extends string>({
   userName: string;
   tagline: string;
   sideNote?: ReactNode;
+  account: AccountInfo;
   onExit: () => void;
   exitLabel: string;
   lang: Lang;
@@ -51,6 +54,7 @@ export default function RoleShell<P extends string>({
     setMobile(false);
     window.scrollTo({ top: 0 });
   };
+  const menu = { name: userName, role: roleLabel, info: account, exitLabel, onExit, lang, switchLang, theme, setTheme };
   return (
     <div className="app-shell" key={lang}>
       {mobile && <button className="sidebar-scrim" aria-label={t("Закрыть меню")} onClick={() => setMobile(false)} />}
@@ -86,11 +90,7 @@ export default function RoleShell<P extends string>({
         <div className="sidebar-bottom">
           {sideNote && <div className="demo-card">{sideNote}</div>}
           <div className="profile">
-            <span className="avatar">{userName.slice(0, 2).toUpperCase()}</span>
-            <span>
-              <strong>{t(userName)}</strong>
-              <small>{t(roleLabel)}</small>
-            </span>
+            <AccountMenu variant="sidebar" {...menu} />
             <button className="icon-button" aria-label={t(exitLabel)} title={t(exitLabel)} onClick={onExit}>
               <LogOut size={16} />
             </button>
@@ -123,6 +123,7 @@ export default function RoleShell<P extends string>({
             >
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
+            <AccountMenu variant="topbar" {...menu} />
             <button className="button secondary exit-button" onClick={onExit}>
               <LogOut size={15} /> <span>{t(exitLabel)}</span>
             </button>
