@@ -691,3 +691,35 @@ button.fp-src { background: transparent; border: 0; padding: 0; cursor: pointer;
 .sp-prior-a { margin: 0; font-size: 13.5px; line-height: 1.45; }
 .sp-prior-a svg { display: inline-block; vertical-align: -2px; color: #2f9e6e; }
 :root[data-theme="dark"] .sp-prior-item { background: #0c1628; border-color: #1f2f4c; border-left-color: var(--tou-sky); }
+
+/* Карта корпуса А на настоящих планах этажей (SVG от команды 03) */
+.fp-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.fp-tab { position: relative; border: 1px solid var(--tou-line); background: #fff; color: var(--tou-ink); border-radius: 10px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.fp-tab.on { background: var(--tou-navy, #0b2d5c); border-color: var(--tou-navy, #0b2d5c); color: #fff; }
+.fp-tab-me, .fp-tab-goal { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.fp-tab-me { background: #2f9e6e; }
+.fp-tab-goal { background: #e8590c; }
+.fp-plan-box { border: 1px solid var(--tou-line); border-radius: 14px; background: #fff; overflow: auto; padding: 12px; }
+.fp-plan-box.wide .fp-plan { width: 1900px; max-width: none; }
+.fp-plan { position: relative; width: 100%; user-select: none; }
+.fp-plan img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.fp-plan .fp-room { position: absolute; padding: 0; margin: 0; border: 0; border-radius: 3px; background: transparent; cursor: pointer; }
+.fp-plan .fp-room:hover, .fp-plan .fp-room:focus-visible { background: rgba(58, 160, 230, 0.18); outline: 2px solid rgba(58, 160, 230, 0.6); }
+.fp-plan .fp-room.sel { background: rgba(58, 160, 230, 0.22); outline: 2px solid #3aa0e6; }
+.fp-plan .fp-room.goal { background: rgba(232, 89, 12, 0.22); outline: 3px solid #e8590c; }
+.fp-plan .fp-room.me { background: rgba(47, 158, 110, 0.22); outline: 3px solid #2f9e6e; }
+.fp-plan .fp-pin { position: absolute; transform: translate(-50%, -150%); background: #0b2d5c; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; pointer-events: none; }
+.fp-plan .fp-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fp-plan .fp-line line { stroke: #e8590c; stroke-width: 4; stroke-dasharray: 10 8; vector-effect: non-scaling-stroke; }
+.fp-mark { display: inline-block; font-size: 12px; font-weight: 800; color: #fff; padding: 3px 9px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+.fp-plan .fp-mark { position: absolute; transform: translate(-50%, -115%); pointer-events: none; }
+.fp-mark.me { background: #2f9e6e; }
+.fp-mark.goal { background: #e8590c; }
+.fp-mark.static { box-shadow: none; margin-left: 10px; }
+p.fp-legend { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--tou-muted); margin: 0; }
+.fp-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--tou-line); border-radius: 14px; background: #fff; }
+.fp-card small { display: block; color: var(--tou-muted); font-size: 12.5px; }
+.fp-card-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+:root[data-theme="dark"] .fp-tab, :root[data-theme="dark"] .fp-card { background: #111d33; border-color: #1f2f4c; color: #e2e9f4; }
+:root[data-theme="dark"] .fp-tab.on { background: #3aa0e6; border-color: #3aa0e6; color: #071e40; }
+:root[data-theme="dark"] .fp-plan-box { background: #f5f7fa; }
