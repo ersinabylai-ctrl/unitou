@@ -342,7 +342,7 @@ export default function App() {
           </span>
           <span>
             Uni<span className="brand-light">TOU</span>
-            <small>{t("ГОЛОС СТУДЕНТОВ")}</small>
+            <small>{t("Голос студентов")}</small>
           </span>
         </a>
         <div className="city-picker">
@@ -392,7 +392,7 @@ export default function App() {
               <strong>{user.username}</strong>
               <small>
                 {user.role_label}
-                {user.department ? ` · ${user.department}` : ""}
+                {user.department ? `, ${user.department}` : ""}
               </small>
             </span>
             <button className="icon-button" aria-label={t("Выйти")} title={t("Выйти")} onClick={logout}>
@@ -414,7 +414,7 @@ export default function App() {
           <div className="topbar-right">
             <span className="demo-indicator">
               <i className={backend.mode === "server" ? "live" : ""} />
-              {backend.mode === "server" ? t("Данные с сервера") : t("Демо · 28 октября 2026")}
+              {backend.mode === "server" ? t("Данные с сервера") : t("Демо, 28 октября 2026")}
             </span>
             <button
               className="icon-button notification"
@@ -449,13 +449,6 @@ export default function App() {
         <main data-page={page}>
           <div className="page-heading">
             <div>
-              <div className="eyebrow">
-                <svg className="city-pulse" viewBox="0 0 76 24" aria-hidden="true">
-                  <path d="M1 12h16l5-5 7 14 9-19 8 15 5-5h24" />
-                </svg>
-                <span />
-                {t("ТОРАЙГЫРОВ УНИВЕРСИТЕТ · ОБРАТНАЯ СВЯЗЬ СТУДЕНТОВ")}
-              </div>
               <h1 className={page === "overview" ? "overview-title" : undefined}>
                 {page === "overview" ? t("Обзор университета") : department && page === "departments" ? t(department) : t(title ?? "")}
                 {page === "overview" && (
@@ -605,7 +598,7 @@ export default function App() {
                       filters.q && `Поиск: «${filters.q}»`,
                     ]
                       .filter(Boolean)
-                      .join(" · ")}
+                      .join(", ")}
                   </span>
                   <button
                     className="text-button"
@@ -695,8 +688,8 @@ export default function App() {
             </span>
             <span>
               {backend.mode === "server"
-                ? t("Публичные источники · персональные данные скрыты · решения ИИ проверяет сотрудник")
-                : "Демонстрационные данные · изменения сохраняются в браузере"}
+                ? t("Публичные источники, персональные данные скрыты, решения ИИ проверяет сотрудник")
+                : "Демонстрационные данные, изменения сохраняются в браузере"}
             </span>
             <button onClick={() => setHelp(true)}>{t("О проекте")}</button>
           </footer>
@@ -777,7 +770,6 @@ export default function App() {
         )}
         {help && (
           <>
-            <div className="eyebrow">{t("UNITOU · КАК ЭТО РАБОТАЕТ")}</div>
             <h2>{t("Университет, в котором слышат студентов")}</h2>
             <ol className="help-steps">
               <li>{t("Каждый час система читает открытые каналы университета: Telegram, Google Новости, а при наличии ключей — Instagram, X и VK. Личные сообщения студенты пишут только в официальный бот университета (Telegram, WhatsApp).")}</li>

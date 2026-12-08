@@ -71,7 +71,7 @@ export default function PlacesPage({
                   <span>{p.name}</span>
                   <strong>{p.open}</strong>
                   <small>
-                    {t("в работе, из них срочных")} {p.high} · {t("чаще всего")} {t(p.top_department)}
+                    {t("в работе, из них срочных")} {p.high}, {t("чаще всего")} {t(p.top_department)}
                   </small>
                 </button>
               ))}
@@ -122,7 +122,7 @@ export default function PlacesPage({
                             className="heat"
                             style={{ background: n ? `rgba(7, 131, 110, ${0.12 + (0.78 * n) / maxCell})` : undefined, color: n / maxCell > 0.5 ? "#fff" : undefined }}
                             disabled={!n}
-                            title={`${p.name} · ${t(c)}: ${n}`}
+                            title={`${p.name}, ${t(c)}: ${n}`}
                             onClick={() => drill({ location: p.name, department: c })}
                           >
                             {n || ""}

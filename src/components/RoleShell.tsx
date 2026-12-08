@@ -131,13 +131,6 @@ export default function RoleShell<P extends string>({
         <main data-page={page}>
           <div className="page-heading">
             <div>
-              <div className="eyebrow">
-                <svg className="city-pulse" viewBox="0 0 76 24" aria-hidden="true">
-                  <path d="M1 12h16l5-5 7 14 9-19 8 15 5-5h24" />
-                </svg>
-                <span />
-                {t("ТОРАЙГЫРОВ УНИВЕРСИТЕТ · ОБРАТНАЯ СВЯЗЬ СТУДЕНТОВ")}
-              </div>
               <h1>{t(title)}</h1>
               <p>{t(subtitle)}</p>
             </div>

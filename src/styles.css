@@ -129,8 +129,8 @@ svg {
 }
 .brand small {
   display: block;
-  font-size: 11px;
-  letter-spacing: 2.05px;
+  font-size: 12px;
+  letter-spacing: .2px;
   margin-top: 1px;
   color: #686e75;
   font-weight: 600;

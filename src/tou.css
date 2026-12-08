@@ -30,7 +30,7 @@ h2 { font-weight: 700; letter-spacing: -0.2px; }
   color: #dbe6f5;
 }
 .sidebar .brand { color: #fff; }
-.sidebar .brand small { color: #9fc2ea; letter-spacing: 1.6px; }
+.sidebar .brand small { color: #9fc2ea; letter-spacing: .2px; text-transform: none; }
 .sidebar .brand-icon {
   background: #fff;
   color: var(--tou-navy);
@@ -229,11 +229,7 @@ select:focus, input:focus, textarea:focus, button:focus-visible { outline: 2px s
 .sp-filters { align-items: center; }
 .sp-sep { width: 1px; height: 22px; background: var(--tou-line); margin: 0 4px; }
 .sp-list { display: grid; gap: 12px; }
-.sp-post { display: grid; grid-template-columns: 58px 1fr; gap: 14px; background: #fff; border: 1px solid var(--tou-line); border-radius: 16px; padding: 16px; border-left: 4px solid var(--tou-line); }
-.sp-post.kind-issue { border-left-color: #e0784a; }
-.sp-post.kind-question { border-left-color: var(--tou-sky); }
-.sp-post.kind-idea { border-left-color: var(--tou-gold); }
-.sp-post.kind-praise { border-left-color: #2f9e6e; }
+.sp-post { display: grid; grid-template-columns: 58px 1fr; gap: 14px; background: #fff; border: 1px solid var(--tou-line); border-radius: 16px; padding: 16px; }
 .sp-vote { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 64px; border-radius: 12px; border: 1px solid var(--tou-line); background: #f6f9fd; color: var(--tou-navy); cursor: pointer; transition: all .15s; }
 .sp-vote svg { display: block; }
 .sp-vote b { font-size: 16px; font-weight: 800; }
@@ -373,7 +369,7 @@ select:focus, input:focus, textarea:focus, button:focus-visible { outline: 2px s
 .role-tab.on { border-color: var(--tou-navy); background: var(--tou-navy); color: #9fd0f7; box-shadow: 0 8px 20px rgba(11, 45, 92, .25); }
 .role-tab.on b { color: #fff; }
 .role-panel { background: #f5f9fe; border: 1px solid #dbe8f6; border-radius: 14px; padding: 12px 14px; }
-.role-caption { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--tou-muted); }
+.role-caption { font-size: 12.5px; font-weight: 700; color: var(--tou-muted); }
 .role-features { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
 .role-features li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: var(--tou-ink); }
 .role-features li svg { display: block; flex: none; margin-top: 2px; color: #2f9e6e; }
@@ -686,11 +682,11 @@ button.fp-src { background: transparent; border: 0; padding: 0; cursor: pointer;
 /* Помощник: уже отвеченные похожие вопросы */
 .sp-prior { display: grid; gap: 8px; margin-top: 8px; }
 .sp-prior strong { font-size: 13px; }
-.sp-prior-item { background: #fff; border: 1px solid var(--tou-line); border-left: 3px solid var(--tou-sky); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.sp-prior-item { background: #fff; border: 1px solid var(--tou-line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
 .sp-prior-q { margin: 0; font-size: 13px; color: var(--tou-muted); }
 .sp-prior-a { margin: 0; font-size: 13.5px; line-height: 1.45; }
 .sp-prior-a svg { display: inline-block; vertical-align: -2px; color: #2f9e6e; }
-:root[data-theme="dark"] .sp-prior-item { background: #0c1628; border-color: #1f2f4c; border-left-color: var(--tou-sky); }
+:root[data-theme="dark"] .sp-prior-item { background: #0c1628; border-color: #1f2f4c; }
 
 /* Карта корпуса А на настоящих планах этажей (SVG от команды 03) */
 .fp-tabs { display: flex; gap: 6px; flex-wrap: wrap; }

@@ -126,7 +126,7 @@ export default function ItemModal({
   return (
     <>
       <div className="eyebrow">
-        {t("ОБРАЩЕНИЕ")} · {item.id}
+        {t("Обращение")} {item.id}
         {item.is_direct && (
           <span className="direct-badge">
             <Lock size={11} /> Direct
@@ -136,7 +136,7 @@ export default function ItemModal({
       <h2>{item.cluster_title || item.cluster?.title || item.problem || t("Обращение")}</h2>
       <div className="modal-meta">
         <SourceIcon source={item.source_name} direct={item.is_direct} />
-        {item.source_name} · {fmtDate(item.published_at)}
+        {item.source_name}, {fmtDate(item.published_at)}
         <span className="language">{item.language}</span>
         <span className="subtle-chip">{appealLabels[item.appeal_type] ?? item.appeal_type}</span>
       </div>
@@ -155,7 +155,7 @@ export default function ItemModal({
       <div className="modal-badges">
         <Pill kind={item.sentiment}>
           {sentimentLabels[item.sentiment]}
-          {Math.abs(item.sentiment_score) >= 0.6 ? (item.sentiment_score < 0 ? t(" · сильно") : t(" · очень")) : ""}
+          {Math.abs(item.sentiment_score) >= 0.6 ? (item.sentiment_score < 0 ? t(", сильно") : t(", очень")) : ""}
         </Pill>
         <Pill kind={item.priority}>
           <span title={`Оценка срочности ${Math.round(item.priority_score)} из 100`}>{priorityLabels[item.priority]} {t("приоритет")}</span>
@@ -234,7 +234,7 @@ export default function ItemModal({
       {(item.location || item.object) && (
         <p className="modal-location">
           <MapPin size={15} />
-          {[item.location, item.object].filter(Boolean).join(" · ")}
+          {[item.location, item.object].filter(Boolean).join(", ")}
         </p>
       )}
       {item.is_direct && user.can_edit && user.can_read_direct && (
@@ -242,7 +242,7 @@ export default function ItemModal({
           <strong>{t("Ответ студенту")}</strong>
           {item.replies?.map((r, n) => (
             <p key={n} className={`reply-sent ${r.status}`}>
-              {r.status === "sent" ? <Check size={13} /> : r.status === "demo" ? "◌" : "!"} {fmtDate(r.at)} · {r.username}: {r.text}
+              {r.status === "sent" ? <Check size={13} /> : r.status === "demo" ? "◌" : "!"} {fmtDate(r.at)}, {r.username}: {r.text}
               {r.status === "demo" ? ` — ${t("демо, не отправлено")}` : ""}
               {r.error ? ` — ${r.error}` : ""}
             </p>
@@ -278,7 +278,7 @@ export default function ItemModal({
           <ul>
             {item.history.map((h, n) => (
               <li key={n}>
-                {fmtDate(h.at)} · {h.username}: {t(FIELD_LABELS[h.field] ?? h.field)} «{h.old_value}» → «{h.new_value}»
+                {fmtDate(h.at)}, {h.username}: {t(FIELD_LABELS[h.field] ?? h.field)} «{h.old_value}» → «{h.new_value}»
               </li>
             ))}
           </ul>

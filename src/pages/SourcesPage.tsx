@@ -137,7 +137,7 @@ export default function SourcesPage({
                   <SourceIcon source={s.name} direct={s.type === "direct"} />
                   <h2>{s.name}</h2>
                   <p>
-                    {s.items} {plural(s.items, "запись", "записи", "записей")} ·{" "}
+                    {s.items} {plural(s.items, "запись", "записи", "записей")},{" "}
                     {s.type === "direct" ? (
                       <>
                         <Lock size={11} /> {t("приватные обращения")}
@@ -193,7 +193,7 @@ export default function SourcesPage({
             };
             return (
               <>
-                <div className="source-group-title">{t("Подключены")} · {active.length}</div>
+                <div className="source-group-title">{t("Подключены")}: {active.length}</div>
                 <div className="source-cards">
                   {active.map(card)}
                   {res.data.other.map((s) => (
@@ -212,7 +212,7 @@ export default function SourcesPage({
                 </div>
                 {waiting.length > 0 && (
                   <>
-                    <div className="source-group-title">{t("Готовы к подключению — нужен ключ доступа")} · {waiting.length}</div>
+                    <div className="source-group-title">{t("Готовы к подключению — нужен ключ доступа")}, {waiting.length}</div>
                     <div className="source-cards">{waiting.map(card)}</div>
                   </>
                 )}

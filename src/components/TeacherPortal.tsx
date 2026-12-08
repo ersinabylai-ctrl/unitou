@@ -45,7 +45,7 @@ export default function TeacherPortal({ api, user, onLogout, ...shell }: { api: 
       subtitle={TEACHER_TEXT[tab][1]}
       roleLabel="Преподаватель"
       userName={user.username === "teacher-demo" ? "Преподаватель" : user.username}
-      tagline="КАБИНЕТ ПРЕПОДАВАТЕЛЯ"
+      tagline="Кабинет преподавателя"
       exitLabel="Выйти"
       onExit={onLogout}
       sideNote={
@@ -81,7 +81,7 @@ function Questions({ api, dept }: { api: PortalApi; dept: string }) {
     <section>
       <div className="chip-row">
         <button className={onlyOpen ? "on" : ""} onClick={() => setOnlyOpen(true)}>
-          {t("Без ответа")} {posts ? `· ${posts.filter((p) => !p.reply).length}` : ""}
+          {t("Без ответа")} {posts ? `(${posts.filter((p) => !p.reply).length})` : ""}
         </button>
         <button className={!onlyOpen ? "on" : ""} onClick={() => setOnlyOpen(false)}>{t("Все")}</button>
       </div>

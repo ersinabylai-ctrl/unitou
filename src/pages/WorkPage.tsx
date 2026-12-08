@@ -153,7 +153,7 @@ function QueueList({ rows, openItem, empty }: { rows: ApiItem[]; openItem: (id: 
             <strong>{i.problem ? i.problem[0].toUpperCase() + i.problem.slice(1) : i.text.slice(0, 80)}</strong>
             <small>
               {t(i.department)}
-              {i.location && <> · {i.location}</>} · <Deadline item={i} />
+              {i.location && <>, {i.location}</>}, <Deadline item={i} />
             </small>
           </span>
           <Pill kind={i.priority}>{priorityLabels[i.priority]}</Pill>

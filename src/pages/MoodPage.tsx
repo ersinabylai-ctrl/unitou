@@ -112,9 +112,9 @@ export default function MoodPage({
                 <button className="problem-row" key={s.department} onClick={() => drill({ department: s.department, sentiment: "negative", days: 1 })}>
                   <span className="problem-name">
                     <strong>
-                      {t(s.department)}: {s.last_24h} · ×{String(s.ratio).replace(".", ",")}
+                      {t(s.department)}: {s.last_24h}, ×{String(s.ratio).replace(".", ",")}
                     </strong>
-                    <small>{[...s.places, ...s.problems].slice(0, 4).join(" · ") || s.keywords.join(", ")}</small>
+                    <small>{[...s.places, ...s.problems].slice(0, 4).join(", ") || s.keywords.join(", ")}</small>
                   </span>
                   <TrendingUp size={16} className="spike-up" />
                 </button>
@@ -209,7 +209,7 @@ function MoodChart({ days }: { days: SentimentDashboard["days"] }) {
         {days.map((d, i) => (
           <g key={d.date}>
             <circle cx={x(i)} cy={y(d.mood)} r={3.5} className={d.mood < 0 ? "neg" : "pos"}>
-              <title>{`${d.date}: ${d.mood > 0 ? "+" : ""}${d.mood} · ${d.negative}/${d.total}`}</title>
+              <title>{`${d.date}: ${d.mood > 0 ? "+" : ""}${d.mood}, ${d.negative}/${d.total}`}</title>
             </circle>
             {i % step === 0 && (
               <text x={x(i)} y={H + 18} textAnchor="middle" className="axis">

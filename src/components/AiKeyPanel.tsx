@@ -60,7 +60,7 @@ export default function AiKeyPanel({ backend, notify, onChanged }: { backend: Ba
       {s.enabled ? (
         <p>
           {s.source === "env" ? t("Ключ задан в настройках сервера.") : s.source === "file" ? t("Ключи из файла gemini_keys.txt.") : t("Ключ вставлен на сайте.")}{" "}
-          {(s.keys ?? 1) > 1 ? `${t("Ключей:")} ${s.keys} (${t("запасные включаются, когда кончается квота")}) · ` : ""}
+          {(s.keys ?? 1) > 1 ? `${t("Ключей:")} ${s.keys} (${t("запасные включаются, когда кончается квота")}), ` : ""}
           {s.models.slice(0, 2).join(", ")}
         </p>
       ) : (

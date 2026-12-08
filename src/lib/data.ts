@@ -395,7 +395,7 @@ export function importCsv(
       sentiment: (r.sentiment || "neutral") as Sentiment,
       priority: (r.priority || "low") as Priority,
       status: (r.status || "Новое") as Status,
-      cluster: r.cluster || `Без группировки · ${id}`,
+      cluster: r.cluster || `Без группировки, ${id}`,
       confidence: Number.isFinite(confidence) ? confidence : 0,
       language: r.language === "KZ" || r.language === "RU" ? r.language : detectLanguage(r.text),
       explanation:

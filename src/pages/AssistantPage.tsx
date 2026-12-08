@@ -96,14 +96,14 @@ export default function AssistantPage({
         <div className="answer">
           <span className="answer-label">
             <Sparkles size={15} />
-            {answer.mode.startsWith("gemini") ? t("Ответ ИИ") : t("Сводка по данным")} · {t("найдено")} {answer.found}
+            {answer.mode.startsWith("gemini") ? t("Ответ ИИ") : t("Сводка по данным")}, {t("найдено")} {answer.found}
           </span>
           <p>{answer.answer}</p>
           <div className="answer-evidence">
             {answer.items.map((i) => (
               <button key={i.id} onClick={() => openItem(i.id)}>
                 <FileText size={14} />
-                {i.id} · {i.cluster_title || i.problem || i.department}
+                {i.id}, {i.cluster_title || i.problem || i.department}
                 <ArrowUpRight size={13} />
               </button>
             ))}
@@ -123,7 +123,7 @@ export default function AssistantPage({
         <div className="answer digest">
           <span className="answer-label">
             <CalendarDays size={15} /> {digest.days === 1 ? t("Дайджест за день") : t("Дайджест за неделю")}
-            {digest.llm ? t(" · ИИ-резюме") : ""}
+            {digest.llm ? t(", ИИ-резюме") : ""}
           </span>
           <p className="pre">{digest.summary}</p>
           <div className="digest-grid">
@@ -131,12 +131,12 @@ export default function AssistantPage({
               <div key={d.department}>
                 <strong>{d.department}</strong>
                 <span>
-                  {d.total} {t("обращ.")} · {t("негатив")} {d.negative} · {t("срочных")} {d.high}
+                  {d.total} {t("обращ.")}, {t("негатив")} {d.negative}, {t("срочных")} {d.high}
                 </span>
                 {d.top_problems.map((p) => (
                   <small key={p.title + p.location}>
                     {p.title}
-                    {p.location ? ` · ${p.location}` : ""} — {p.count}
+                    {p.location ? `, ${p.location}` : ""} — {p.count}
                   </small>
                 ))}
               </div>

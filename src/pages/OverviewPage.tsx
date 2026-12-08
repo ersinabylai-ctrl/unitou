@@ -119,7 +119,7 @@ export default function OverviewPage({
           spark={by_day.map((d) => d.positive)}
           value={stats.resolved}
           icon={CheckCheck}
-          footer={`${stats.resolved_share}% · ${t("решение в среднем")} ${fmtHours(stats.avg_resolve_hours)}`}
+          footer={`${stats.resolved_share}%, ${t("решение в среднем")} ${fmtHours(stats.avg_resolve_hours)}`}
           onClick={() => drill({ status: "done" })}
         />
         <Metric
@@ -512,7 +512,7 @@ function AlertsBlock({
             <small>
               {[s.places.length ? `${t("Где:")} ${s.places.join(", ")}` : "", s.problems.length ? `${t("О чём:")} ${s.problems.join("; ")}` : s.keywords.length ? `${t("Чаще пишут:")} ${s.keywords.join(", ")}` : ""]
                 .filter(Boolean)
-                .join(" · ")}
+                .join(", ")}
             </small>
           </span>
           <ChevronRight size={16} />
@@ -533,8 +533,8 @@ function AlertsBlock({
             <small>
               {[...new Set(alerts.critical.map((i) => [i.problem, i.location].filter(Boolean).join(" — ") || i.department))]
                 .slice(0, 3)
-                .join(" · ")}
-              {alerts.telegram ? t(" · руководство получило оповещение в Telegram") : ""}
+                .join(", ")}
+              {alerts.telegram ? t(", руководство получило оповещение в Telegram") : ""}
             </small>
           </span>
           <ChevronRight size={16} />

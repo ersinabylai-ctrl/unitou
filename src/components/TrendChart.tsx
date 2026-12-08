@@ -37,7 +37,7 @@ export default function TrendChart({ days }: { days: DayPoint[] }) {
     return (
       <div className="empty">
         <strong>
-          {data[0].total} обращений · {labels[0]}
+          {data[0].total} обращений, {labels[0]}
         </strong>
         <span>Для графика динамики выберите период больше одного дня.</span>
       </div>

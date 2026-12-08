@@ -98,7 +98,7 @@ export default function CampusPage({
                   <span>
                     {s ? (
                       <>
-                        {t("Обращений")}: {s.total} · {t("жалоб")} <b className={s.negative ? "" : "ok"}>{s.negative}</b>
+                        {t("Обращений")}: {s.total}, {t("жалоб")} <b className={s.negative ? "" : "ok"}>{s.negative}</b>
                       </>
                     ) : places.data ? (
                       t("Обращений пока нет")
@@ -166,7 +166,7 @@ export default function CampusPage({
             return (
               <div className="room-row" key={o.id}>
                 <div className={`room-code ${o.room ? "" : "unknown"}`}>
-                  {o.room ?? t("каб. ?")}
+                  {o.room ?? "—"}
                   <small>{o.floor ?? (b ? `${t("корпус")} ${b.short}` : "")}</small>
                 </div>
                 <div className="room-main">
@@ -223,7 +223,7 @@ export default function CampusPage({
           <dd>{UNIVERSITY.address}</dd>
           <dt>{t("Канцелярия")}</dt>
           <dd>
-            <a href={telLink(UNIVERSITY.phone)}>{UNIVERSITY.phone}</a> · <a href={`mailto:${UNIVERSITY.email}`}>{UNIVERSITY.email}</a>
+            <a href={telLink(UNIVERSITY.phone)}>{UNIVERSITY.phone}</a>, <a href={`mailto:${UNIVERSITY.email}`}>{UNIVERSITY.email}</a>
           </dd>
           <dt>{t("Факультетов")}</dt>
           <dd>{UNIVERSITY.faculties}</dd>

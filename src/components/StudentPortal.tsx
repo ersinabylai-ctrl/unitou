@@ -90,16 +90,9 @@ export default function StudentPortal({ api, onStaff, ...shell }: { api: PortalA
       subtitle={STUDENT_TEXT[tab][1]}
       roleLabel="Студент"
       userName="Студент"
-      tagline="ГОЛОС СТУДЕНТОВ"
+      tagline="Голос студентов"
       exitLabel="Сменить вход"
       onExit={onStaff}
-      sideNote={
-        <>
-          <span className="demo-card-icon"><Megaphone size={19} /></span>
-          <strong>{t("Анонимно")}</strong>
-          <p>{t("Посты без имени: телефоны и ИИН скрываются автоматически.")}</p>
-        </>
-      }
     >
       {tab === "feed" && stats && (
         <div className="sp-stats light">
@@ -189,7 +182,7 @@ export function PostCard({ post, api, onUpdate }: { post: PortalPost; api: Porta
           <div className="sp-reply">
             <strong>
               <CheckCheck size={14} /> {post.replied_by ?? t("Ответ службы")}
-              {post.replied_at && <span className="sp-muted"> · {ago(post.replied_at)}</span>}
+              {post.replied_at && <span className="sp-muted">, {ago(post.replied_at)}</span>}
             </strong>
             <p>{post.reply}</p>
           </div>
@@ -421,7 +414,7 @@ export function BotChat({ api, onPost }: { api: PortalApi; onPost: (text: string
               {m.a.known || !m.prior.length ? <p>{m.a.answer}</p> : <p>{t("Похожий вопрос уже задавали. Вот что ответили:")}</p>}
               {m.a.sources.length > 0 && (
                 <small className="sp-muted">
-                  <MapPin size={12} /> {m.a.sources.map((s) => s.where).join(" · ")}
+                  <MapPin size={12} /> {m.a.sources.map((s) => s.where).join(", ")}
                 </small>
               )}
               {m.prior.length > 0 && (
@@ -485,7 +478,7 @@ function Done({ api, version }: { api: PortalApi; version: number }) {
         {posts?.map((p) => (
           <article key={p.id} className="sp-done">
             <div className="sp-done-said">
-              <small>{t("Студенты сказали")} · {p.votes} {t("голосов")}</small>
+              <small>{t("Студенты сказали")}, {p.votes} {t("голосов")}</small>
               <p>{p.text}</p>
             </div>
             <div className="sp-done-did">
@@ -525,7 +518,7 @@ export function Rooms() {
           return (
             <div className="room-row" key={o.id}>
               <div className={`room-code ${o.room ? "" : "unknown"}`}>
-                {o.room ?? t("каб. ?")}
+                {o.room ?? b?.short ?? "—"}
                 <small>{o.floor ?? (b ? `${t("корпус")} ${b.short}` : "")}</small>
               </div>
               <div className="room-main">
@@ -551,7 +544,7 @@ export function Rooms() {
               <div className="room-code">{b.short}</div>
               <div className="room-main">
                 <strong>{b.name}</strong>
-                <p>{b.address} · {b.facts.join(" · ")}</p>
+                <p>{b.address}. {b.facts.join(", ")}</p>
               </div>
             </div>
           ))}

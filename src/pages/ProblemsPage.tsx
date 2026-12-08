@@ -75,7 +75,7 @@ function ProblemCard({
     <section className="panel problem-card">
       <div className="problem-card-top">
         <Pill kind={g.priority}>
-          {priorityLabels[g.priority]} {t("приоритет")} · {Math.round(g.priority_score)}
+          {priorityLabels[g.priority]} {t("приоритет")}, {Math.round(g.priority_score)}
         </Pill>
         <span>
           {hot && (
@@ -94,8 +94,8 @@ function ProblemCard({
         </p>
       )}
       <div className="cluster-summary">
-        {g.negative} {t("негативных")} · {g.sources.length} {plural(g.sources.length, "источник", "источника", "источников")} · {t("за 24 ч")} +
-        {g.last_24h} · {t("с")} {fmtDate(g.first_at)}
+        {g.negative} {t("негативных")}, {g.sources.length} {plural(g.sources.length, "источник", "источника", "источников")}, {t("за 24 ч")} +
+        {g.last_24h}, {t("с")} {fmtDate(g.first_at)}
       </div>
       {g.priority_reasons.length > 0 && (
         <ul className="reason-chips">
@@ -106,7 +106,7 @@ function ProblemCard({
       )}
       <div className="problem-progress">
         <span>
-          {t("Решено / закрыто ·")} <Pill kind={statusKind(g.status)}>{g.status}</Pill>
+          {t("Решено / закрыто:")} <Pill kind={statusKind(g.status)}>{g.status}</Pill>
         </span>
         <strong>
           {g.resolved} / {g.count}

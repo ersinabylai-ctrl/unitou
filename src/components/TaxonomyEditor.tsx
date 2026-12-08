@@ -34,7 +34,7 @@ export default function TaxonomyEditor({ backend, notify }: { backend: Backend; 
             <button className="taxonomy-head" onClick={() => setOpen(open === d.name ? null : d.name)} aria-expanded={open === d.name}>
               <strong>{t(d.name)}</strong>
               <small>
-                {d.responsible ? `${t("Ответственный")}: ${d.responsible} · ` : ""}
+                {d.responsible ? `${t("Ответственный")}: ${d.responsible}, ` : ""}
                 {d.keywords.length + d.custom_keywords.length} {t("ключевых слов")}
               </small>
             </button>

@@ -901,7 +901,7 @@ export class LocalBackend implements Backend {
       })
       .filter((r) => r[1] !== "0");
     const blocks: DocBlock[] = [
-      { kind: "title", text: "QalaPulse · Павлодар" },
+      { kind: "title", text: "UniTOU, Торайгыров университет" },
       { kind: "p", text: `Отчёт по обращениям студентов ${days === 1 ? "за сутки" : "за неделю"} (демо-данные). Сформирован ${new Date().toLocaleString("ru-RU")}.`, small: true },
       { kind: "heading", text: "Главное" },
       { kind: "bullet", text: `Обращений: ${s.total}, из них жалоб ${s.negative}, благодарностей ${s.positive}.` },
@@ -912,7 +912,7 @@ export class LocalBackend implements Backend {
       { kind: "heading", text: "По подразделениям" },
       { kind: "table", rows: [["Подразделение", "Обращений", "Жалоб", "Срочных", "Решено", "Главная проблема"], ...deps] },
       ...(ops.overdue.length ? [{ kind: "heading", text: "Просроченные обращения" } as DocBlock] : []),
-      ...ops.overdue.map((i): DocBlock => ({ kind: "bullet", text: `${i.id} · ${i.department} · ${i.problem ?? ""}${i.location ? " · " + i.location : ""} · просрочено на ${Math.abs(Math.round(i.hours_left ?? 0))} ч` })),
+      ...ops.overdue.map((i): DocBlock => ({ kind: "bullet", text: `${i.id}, ${i.department}, ${i.problem ?? ""}${i.location ? ", " + i.location : ""}, просрочено на ${Math.abs(Math.round(i.hours_left ?? 0))} ч` })),
       { kind: "p", text: "Решения системы носят рекомендательный характер. Тексты личных обращений и персональные данные в отчёт не включаются.", small: true },
     ];
     await saveBlob(buildDocx(blocks), period === "day" ? "unitou-otchet-den.docx" : "unitou-otchet-nedelya.docx");
