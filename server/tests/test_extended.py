@@ -78,7 +78,7 @@ def test_admin_sets_gemini_key_in_ui(client, monkeypatch):
     from app import ai_settings
     from app.config import settings
     monkeypatch.setattr(settings, "gemini_api_key", "")
-    monkeypatch.setitem(ai_settings._source, "value", "none")
+    monkeypatch.setattr(ai_settings, "start_relabel", lambda limit=None: False)
 
     class R:
         def __init__(self, code):
@@ -89,11 +89,49 @@ def test_admin_sets_gemini_key_in_ui(client, monkeypatch):
     h = login(client, "admin")
     assert client.get("/api/settings/ai", headers=h).json()["enabled"] is False
     assert client.put("/api/settings/ai", json={"key": "bad-key-0123456789abcdef"}, headers=h).status_code == 400
+    assert client.put("/api/settings/ai", json={"key": "AIza short"}, headers=h).status_code == 400
     ok = client.put("/api/settings/ai", json={"key": "AIzaGoodKey0123456789abcdef"}, headers=h).json()
     assert ok["enabled"] and ok["hint"] == "…cdef" and "AIza" not in str(ok)
-    assert settings.llm_enabled and db.kv_get("gemini_api_key") == "AIzaGoodKey0123456789abcdef"
+    assert ok["key_states"][0]["origin"] == "ui" and ok["key_states"][0]["removable"]
+    assert settings.llm_enabled and "AIzaGoodKey0123456789abcdef" in db.kv_get("gemini_ui_keys")
+    # Тот же ключ второй раз не добавляется; запасной ключ (вставлен как строка из .env) — добавляется.
+    assert client.put("/api/settings/ai", json={"key": "AIzaGoodKey0123456789abcdef"}, headers=h).status_code == 400
+    two = client.put("/api/settings/ai", json={"key": 'GEMINI_API_KEY="AIzaSpareKey0123456789wxyz"'}, headers=h).json()
+    assert two["keys"] == 2 and [k["hint"] for k in two["key_states"]] == ["…cdef", "…wxyz"]
+    # После перезапуска сервера ключи с сайта подключаются снова.
+    monkeypatch.setattr(settings, "gemini_extra_keys", [])
+    monkeypatch.setattr(ai_settings, "_ui_keys", [])
+    ai_settings.load_saved_key()
+    assert settings.gemini_keys == ["AIzaGoodKey0123456789abcdef", "AIzaSpareKey0123456789wxyz"]
     assert client.get("/api/settings/ai", headers=login(client, "analyst")).status_code == 403
+    one = client.delete("/api/settings/ai?hint=…cdef", headers=h).json()
+    assert one["keys"] == 1 and one["hint"] == "…wxyz"
     assert client.delete("/api/settings/ai", headers=h).json()["enabled"] is False and not settings.llm_enabled
+
+
+def test_ai_test_action_and_relabel(client, monkeypatch):
+    from app import ai_settings, classifier
+    from app.config import settings
+    from test_core import FakeResp, FakeSession, gemini_payload
+
+    h = login(client, "admin")
+    assert client.post("/api/settings/ai", json={"action": "test"}, headers=h).status_code == 400
+    monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+    monkeypatch.setenv("GEMINI_MODELS", "model-a")
+    payload = gemini_payload({"department": "Общежития", "topic": "горячая вода", "problem": "нет горячей воды",
+                              "appeal_type": "жалоба", "sentiment": "negative", "sentiment_score": -0.6,
+                              "confidence": 0.9, "language": "RU", "is_spam": False, "is_relevant": True,
+                              "explanation": "Вода в общежитии."})
+    real_call = classifier.call_gemini
+    monkeypatch.setattr(classifier, "call_gemini", lambda *a, **k: real_call(*a, **{**k, "session": FakeSession([FakeResp(200, payload)])}))
+    r = client.post("/api/settings/ai", json={"action": "test"}, headers=h).json()
+    assert r["ok"] and r["model"] == "model-a" and r["department"] == "Общежития"
+    # Без записей, разобранных по словам, переразметка не запускается.
+    r = client.post("/api/settings/ai", json={"action": "relabel"}, headers=h).json()
+    assert r["relabel_started"] is False and r["pending"] == 0
+    # Пустой POST — проверка ключей, как раньше.
+    monkeypatch.setattr(ai_settings, "check_key", lambda key, session=None: None)
+    assert client.post("/api/settings/ai", headers=h).json()["enabled"] is True
 
 
 def test_second_gemini_key_used_when_first_is_out_of_quota(monkeypatch, tmp_path):

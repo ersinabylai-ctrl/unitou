@@ -40,6 +40,6 @@ if "$PY" -c "import socket,sys;s=socket.socket();sys.exit(0 if s.connect_ex(('12
   echo "Порт $PORT занят — возможно, UniTOU уже запущен: http://127.0.0.1:$PORT"; exit 1; fi
 say "UniTOU: http://127.0.0.1:$PORT"
 echo "Вход: администрация admin/admin, преподаватель teacher/teacher, студенты — без пароля"
-echo "ИИ: впишите ключ в gemini_keys.txt или подключите на сайте. Проверить: admin → «Источники данных» → «Проверить ключи»."
+echo "ИИ: впишите ключ в gemini_keys.txt или подключите на сайте. На сайте: admin → кнопка «Подключить ИИ» в боковой панели."
 ( sleep 4; (command -v open >/dev/null && open "http://127.0.0.1:$PORT") || (command -v xdg-open >/dev/null && xdg-open "http://127.0.0.1:$PORT") ) >/dev/null 2>&1 &
 cd server && exec .venv/bin/python -m app.main

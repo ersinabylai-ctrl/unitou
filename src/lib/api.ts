@@ -72,8 +72,10 @@ export interface Backend {
   reportDocx(period: "day" | "week"): Promise<void>;
   aiSettings(): Promise<AiSettings>;
   saveAiKey(key: string): Promise<AiSettings>;
-  removeAiKey(): Promise<AiSettings>;
+  removeAiKey(hint?: string): Promise<AiSettings>;
   checkAiKeys(): Promise<AiSettings>;
+  testAi(): Promise<AiTestResult>;
+  relabelAi(): Promise<AiSettings>;
 }
 
 export interface AiSettings {
@@ -84,6 +86,22 @@ export interface AiSettings {
   models: string[];
   key_states?: AiKeyState[];
   get_key_url: string;
+  /** Сколько обращений разобрано по словам и ждёт ИИ. */
+  pending?: number;
+  relabel?: { running: boolean; done: number; total: number };
+  relabel_started?: boolean;
+}
+
+export interface AiTestResult {
+  ok: boolean;
+  text: string;
+  model: string | null;
+  department: string;
+  topic: string | null;
+  sentiment: string;
+  appeal_type: string;
+  explanation: string;
+  status: AiSettings;
 }
 
 export interface AiKeyState {
@@ -92,6 +110,8 @@ export interface AiKeyState {
   paused_models: string[];
   until: number | null;
   last_ok: number | null;
+  origin?: "env" | "file" | "ui";
+  removable?: boolean;
 }
 
 export const SLA_HOURS = { high: 24, medium: 72, low: 168 } as const;
@@ -297,8 +317,10 @@ export class ServerBackend implements Backend {
   }
   aiSettings() { return this.req<AiSettings>("/api/settings/ai"); }
   saveAiKey(key: string) { return this.req<AiSettings>("/api/settings/ai", { method: "PUT", body: JSON.stringify({ key }) }); }
-  removeAiKey() { return this.req<AiSettings>("/api/settings/ai", { method: "DELETE" }); }
-  checkAiKeys() { return this.req<AiSettings>("/api/settings/ai", { method: "POST" }); }
+  removeAiKey(hint?: string) { return this.req<AiSettings>(`/api/settings/ai${hint ? `?hint=${encodeURIComponent(hint)}` : ""}`, { method: "DELETE" }); }
+  checkAiKeys() { return this.req<AiSettings>("/api/settings/ai", { method: "POST", body: JSON.stringify({ action: "check" }) }); }
+  testAi() { return this.req<AiTestResult>("/api/settings/ai", { method: "POST", body: JSON.stringify({ action: "test" }) }); }
+  relabelAi() { return this.req<AiSettings>("/api/settings/ai", { method: "POST", body: JSON.stringify({ action: "relabel" }) }); }
   async reportDocx(period: "day" | "week") {
     const r = await fetch(`${API_BASE}/api/report.docx?period=${period}`, { headers: { Authorization: `Bearer ${this.token}` } });
     if (!r.ok) throw new ApiError(r.status, "Не удалось сформировать отчёт.");
@@ -882,6 +904,12 @@ export class LocalBackend implements Backend {
     throw new ApiError(400, "ИИ подключается только при работе с сервером.");
   }
   async checkAiKeys(): Promise<never> {
+    throw new ApiError(400, "ИИ подключается только при работе с сервером.");
+  }
+  async testAi(): Promise<never> {
+    throw new ApiError(400, "ИИ подключается только при работе с сервером.");
+  }
+  async relabelAi(): Promise<never> {
     throw new ApiError(400, "ИИ подключается только при работе с сервером.");
   }
   async reportDocx(period: "day" | "week") {

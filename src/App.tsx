@@ -23,6 +23,7 @@ import {
   Printer,
   Radio,
   ShieldCheck,
+  KeyRound,
   Sparkles,
   Upload,
   X,
@@ -54,6 +55,7 @@ import "./tou.css";
 import StudentPortal from "./components/StudentPortal";
 import TeacherPortal from "./components/TeacherPortal";
 import AccountMenu from "./components/AccountMenu";
+import AiKeyPanel from "./components/AiKeyPanel";
 import { LocalPortal, ServerPortal, type PortalApi } from "./lib/portal";
 
 const ProblemsPage = lazy(() => import("./pages/ProblemsPage"));
@@ -152,6 +154,7 @@ export default function App() {
   const [showFilters, setShowFilters] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [help, setHelp] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const [reviewCount, setReviewCount] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
@@ -225,10 +228,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (selected || importOpen || help) {
+    if (selected || importOpen || help || aiOpen) {
       if (!modal.current?.open) modal.current?.showModal();
     } else modal.current?.close();
-  }, [selected, importOpen, help]);
+  }, [selected, importOpen, help, aiOpen]);
 
   // Сотрудник подразделения видит только свою сферу — фильтр фиксирован.
   const effective = useMemo<UiFilters>(
@@ -257,6 +260,7 @@ export default function App() {
     setSelected(null);
     setImportOpen(false);
     setHelp(false);
+    setAiOpen(false);
   };
 
   async function onUpload(file?: File) {
@@ -409,6 +413,11 @@ export default function App() {
                 : "Данные выдуманные и хранятся только в этом браузере."}
             </p>
             <span className="demo-tag">{backend.mode === "server" ? t("Работает онлайн") : t("Без сервера")}</span>
+            {backend.mode === "server" && user.role === "admin" && (
+              <button className="demo-ai-button" onClick={() => setAiOpen(true)}>
+                <KeyRound size={15} /> {meta?.llm ? t("Настроить ИИ") : t("Подключить ИИ")}
+              </button>
+            )}
           </div>
           <div className="profile">
             <AccountMenu variant="sidebar" {...accountMenu} />
@@ -784,6 +793,11 @@ export default function App() {
               {t("Скачать пример")}
             </button>
           </>
+        )}
+        {aiOpen && (
+          <div className="ai-modal">
+            <AiKeyPanel backend={backend} notify={setNotice} onChanged={changed} />
+          </div>
         )}
         {help && (
           <>

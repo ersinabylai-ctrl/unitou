@@ -217,6 +217,8 @@ async def places_dashboard(request: Request) -> Response:
 
 
 async def ai_settings_view(request: Request) -> Response:
+    """GET — состояние; PUT {key} — добавить ключ; DELETE ?hint=…abcd — убрать ключ с сайта;
+    POST {action: check | test | relabel} — проверить ключи, проверить ИИ на примере, переразметить."""
     from . import ai_settings
     user = current_user(request)
     need(user, admin=True)
@@ -224,12 +226,21 @@ async def ai_settings_view(request: Request) -> Response:
         return _json(ai_settings.status())
     try:
         if request.method == "POST":
+            body = await _body(request) if (await request.body()).strip() else {}
+            action = str(body.get("action") or "check")
+            if action == "test":
+                return _json(ai_settings.test_key())
+            if action == "relabel":
+                started = ai_settings.start_relabel()
+                return _json({**ai_settings.status(), "relabel_started": started})
             return _json(ai_settings.check_all())
         if request.method == "DELETE":
-            result = ai_settings.remove_key()
+            result = ai_settings.remove_key(request.query_params.get("hint") or None)
         else:
             body = await _body(request)
             result = ai_settings.save_key(str(body.get("key") or ""))
+            result["relabel_started"] = ai_settings.start_relabel()
+            result["relabel"] = ai_settings.status()["relabel"]
     except ai_settings.KeyError_ as exc:
         raise ApiError(400, str(exc))
     db.audit(user.username, "ai_key_" + ("removed" if request.method == "DELETE" else "saved"), {"hint": result.get("hint")})

@@ -22,6 +22,8 @@ def fresh_db(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "database_path", str(tmp_path / "test.db"))
     monkeypatch.setattr(settings, "gemini_api_key", "")
     monkeypatch.setattr(settings, "gemini_extra_keys", [])
+    from app import ai_settings  # noqa: E402
+    monkeypatch.setattr(ai_settings, "_ui_keys", [])
     monkeypatch.setattr(settings, "seed_demo", False)
     monkeypatch.setattr(settings, "bootstrap_users", TEST_USERS)
     monkeypatch.setattr(settings, "gemini_min_interval", 0)

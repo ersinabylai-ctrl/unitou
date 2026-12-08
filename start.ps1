@@ -49,7 +49,7 @@ try { $l = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, [int]$p
 catch { Fail "Порт $port занят — возможно, UniTOU уже запущен (откройте http://127.0.0.1:$port) или закройте старое окно сервера." }
 Step "Запускаю UniTOU: http://127.0.0.1:$port"
 Write-Host "Вход: администрация — admin / admin, преподаватель — teacher / teacher, студенты — без пароля" -ForegroundColor Green
-Write-Host "ИИ: впишите ключ в gemini_keys.txt или подключите на сайте. Проверить: admin -> «Источники данных» -> «Проверить ключи»." -ForegroundColor Green
+Write-Host "ИИ: впишите ключ в gemini_keys.txt или подключите на сайте. На сайте: admin -> кнопка «Подключить ИИ» в боковой панели." -ForegroundColor Green
 Write-Host "Остановить: закройте это окно или нажмите Ctrl+C."
 Start-Job -ScriptBlock { param($p) Start-Sleep 4; Start-Process "http://127.0.0.1:$p" } -ArgumentList $port | Out-Null
 Set-Location server
