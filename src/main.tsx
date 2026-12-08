@@ -1,8 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App";
+// Базовые стили подключаются раньше App: App добавляет extra.css и tou.css,
+// которые должны идти после них (тёмно-синяя боковая панель и цвета университета).
 import "./styles.css";
 import "./workspace.css";
+import App from "./App";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />
